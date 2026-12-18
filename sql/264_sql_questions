@@ -1,0 +1,227 @@
+ |        2 | arnav rayzada | CoolKid      |          2 | 2025-12-06 18:05:36 |
+|        3 | Myra          | Daydreamer   |          3 | 2025-12-06 00:04:51 |
+|        4 | Kabir         | SoftHeart    |          1 | 2025-12-06 00:04:51 |
++----------+---------------+--------------+------------+---------------------+
+4 rows in set (0.114 sec)
+
+mysql> select * from address limit 4 ;
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+| address_id | address                 | address2 | district  | city_id | postal_code | phone      | last_update         |
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+|          1 | 12 Filter Coffee Street | NULL     | Bengaluru |     101 | 560010      | 9876512345 | 2025-12-06 00:05:04 |
+|          2 | 88 Maggi Midnight Lane  | NULL     | Bengaluru |     101 | 560011      | 9811112233 | 2025-12-06 00:05:04 |
+|          3 | 42 Manifestation Marg   | NULL     | Mumbai    |     102 | 400021      | 9988776600 | 2025-12-06 00:05:04 |
+|          4 | 19 Auto Rickshaw Chowk  | NULL     | Mumbai    |     102 | 400022      | 9123456677 | 2025-12-06 00:05:04 |
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+4 rows in set (0.192 sec)
+
+mysql> select * from city limit 4 ;
++---------+-----------+------------+---------------------+
+| city_id | city      | country_id | last_update         |
++---------+-----------+------------+---------------------+
+|       7 | Pune      |          1 | 2025-12-06 13:00:16 |
+|     101 | Bengaluru |          1 | 2025-12-06 13:23:54 |
+|     102 | Mumbai    |          1 | 2025-12-06 13:23:54 |
+|     103 | Delhi     |          1 | 2025-12-06 13:23:54 |
++---------+-----------+------------+---------------------+
+4 rows in set (0.151 sec)
+
+mysql> select first_namr, last_name, address from actor JOIN address ON actor.address_id=address.address_id ;
+ERROR 1054 (42S22): Unknown column 'first_namr' in 'field list'
+mysql> select first_name, last_name, address from actor JOIN address ON actor.address_id=address.address_id ;
++---------------+--------------+-------------------------+
+| first_name    | last_name    | address                 |
++---------------+--------------+-------------------------+
+| Sanjana       | Stormbreaker | 12 Filter Coffee Street |
+| arnav rayzada | CoolKid      | 88 Maggi Midnight Lane  |
+| Myra          | Daydreamer   | 42 Manifestation Marg   |
+| Kabir         | SoftHeart    | 12 Filter Coffee Street |
+| Aadhya        | GlowUp       | 88 Maggi Midnight Lane  |
+| Reyansh       | Hustler      | 42 Manifestation Marg   |
+| Ira           | CalmSoul     | 12 Filter Coffee Street |
+| Arnav         | Overthinker  | 88 Maggi Midnight Lane  |
+| Kiara         | Sunshine     | 42 Manifestation Marg   |
+| Ishaan        | CodeWizard   | 12 Filter Coffee Street |
+| sanju         | samson       | 12 Filter Coffee Street |
+| saanjh        | sam          | 77 Masala Chai Avenue   |
++---------------+--------------+-------------------------+
+12 rows in set (0.011 sec)
+
+mysql>
+ *  History restored 
+
+PS E:\fullstack>
+ *  History restored 
+
+PS E:\fullstack>
+
+PS E:\fullstack>
+ *  History restored 
+
+PS E:\fullstack> mysql -u root -p
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 10
+Server version: 9.5.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases ;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| lco_films          |
+| movies             |
+| movies_database    |
+| movies_db_pw       |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+10 rows in set (1.439 sec)
+
+mysql> use movies_db_pw ;
+Database changed
+mysql> show tables
+    -> ;
++------------------------+
+| Tables_in_movies_db_pw |
++------------------------+
+| actors                 |
++------------------------+
+1 row in set (0.298 sec)
+
+mysql> use lco_films
+Database changed
+mysql> show tables ;
++---------------------+
+| Tables_in_lco_films |
++---------------------+
+| actor               |
+| address             |
+| city                |
++---------------------+
+3 rows in set (0.131 sec)
+
+mysql> select * from address limit 10;
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+| address_id | address                 | address2 | district  | city_id | postal_code | phone      | last_update         |
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+|          1 | 12 Filter Coffee Street | NULL     | Bengaluru |     101 | 560010      | 9876512345 | 2025-12-06 00:05:04 |
+|          2 | 88 Maggi Midnight Lane  | NULL     | Bengaluru |     101 | 560011      | 9811112233 | 2025-12-06 00:05:04 |
+|          3 | 42 Manifestation Marg   | NULL     | Mumbai    |     102 | 400021      | 9988776600 | 2025-12-06 00:05:04 |
+|          4 | 19 Auto Rickshaw Chowk  | NULL     | Mumbai    |     102 | 400022      | 9123456 | 400022      | 9123456677 | 2025-12-06 00:05:04 |
+|          5 | 77 Masala Chai Avenue   | NULL     | Delhi     |     103 | 110055      | 9000090009 | 2025-12-06 00:05:04 |
+|          6 | 3 Vada Pav Gully        | NULL     | Mumbai    |     102 | 400003      | 9990001112 | 2025-12-06 00:05:04 |
+|          7 | 51 Drama-Free Nagar     | NULL     | Pune      |     104 | 411045      | 8200001111 | 2025-12-06 00:05:04 |
+|          8 | 90 Cozy Blanket Road    | NULL     | Pune      |     104 | 411046      | 8301234566 | 2025-12-06 00:05:04 |
+|          9 | 29 Quiet Girl Path      | NULL     | Kolkata   |     105 | 700090      | 7447447447 | 2025-12-06 00:05:04 |
+|         10 | 56 Soft Era Villa       | NULL     | Kolkata   |     105 | 700091      | 7223339991 | 2025-12-06 00:05:04 |
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+10 rows in set (0.125 sec)
+
+mysql> select address from address where city= pune ;
+ERROR 1054 (42S22): Unknown column 'city' in 'where clause'
+mysql> select address from address where district= pune ;
+ERROR 1054 (42S22): Unknown column 'pune' in 'where clause'
+mysql> select address from address where district= "pune" ;
++----------------------+
+| address              |
++----------------------+
+| 51 Drama-Free Nagar  |
+| 90 Cozy Blanket Road |
++----------------------+
+2 rows in set (0.124 sec)
+
+mysql> select COUNT(*) from address where district= "pune" ; 
++----------+
+| COUNT(*) |
++----------+
+|        2 |
++----------+
+1 row in set (0.047 sec)
+
+mysql> select distinct district from address ;
++-----------+
+| district  |
++-----------+
+| Bengaluru |
+| Mumbai    |
+| Delhi     |
+| Pune      |
+| Kolkata   |
++-----------+
+5 rows in set (0.148 sec)
+
+mysql> select count(distinct district) from address ;
++--------------------------+
+| count(distinct district) |
++--------------------------+
+|                        5 |
++--------------------------+
+1 row in set (0.124 sec)
+
+mysql> select count (address) where distinct district from address;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'distinct district from address' at line 1
+mysql> select count (*), district from address group by district;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '*), district from address group by district' at line 1
+mysql> > select count(*) , district from address group by district ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '> select count(*) , district from address group by district' at line 1
+mysql> select COUNT(*) , district from address group by district ;  
++----------+-----------+
+| COUNT(*) | district  |
++----------+-----------+
+|        2 | Bengaluru |
+|        3 | Mumbai    |
+|        1 | Delhi     |
+|        2 | Pune      |
+|        2 | Kolkata   |
++----------+-----------+
+5 rows in set (0.019 sec)
+
+mysql> select COUNT(*) as count , district from address group by district having >=2 ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '>=2' at line 1
+mysql> select COUNT(*) as count , district from address group by district having count>=2 ;
++-------+-----------+ 
+| count | district  |
++-------+-----------+
+|     2 | Bengaluru |
+|     3 | Mumbai    |
+|     2 | Pune      |
+|     2 | Kolkata   |
++-------+-----------+
+4 rows in set (0.015 sec)
+
+
+mysql> select COUNT(*) , district from address group by district ; 
++----------+-----------+
+| COUNT(*) | district  |
++----------+-----------+
+|        2 | Bengaluru |
+|        3 | Mumbai    |
+|        1 | Delhi     |
+|        2 | Pune      |
+|        2 | Kolkata   |
++----------+-----------+
+5 rows in set (0.143 sec)
+
+mysql> select COUNT(*) AS numberOfAddress , district from address group by district ;
++-----------------+-----------+
+| numberOfAddress | district  |
++-----------------+-----------+
+|               2 | Bengaluru |
+|               3 | Mumbai    |
+|               1 | Delhi     |
+|               2 | Pune      |
+|               2 | Kolkata   |
++-----------------+-----------+
+5 rows in set (0.114 sec)

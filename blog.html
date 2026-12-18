@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blog Builder</title>
+<meta name="claude:search" content="A blog writing tool. You start with a title, then add only the blocks you want: description, subheading, paragraph or code snippet, in any order. A live preview shows the finished post. Similar to a simple block-based editor.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ef;--panel:#fffefb;--ink:#1f2328;--muted:#6b7078;--line:#d9d5ca;--accent:#2f5d50;--accent-ink:#fff;--code-bg:#1d2327;--code-ink:#e8e6df;--danger:#9b2c2c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a1c;--panel:#1f2326;--ink:#e8e6df;--muted:#9aa0a6;--line:#363b3f;--accent:#7fb5a3;--accent-ink:#10201b;--code-bg:#0f1214;--code-ink:#e8e6df;--danger:#e08a8a}}
+:root[data-theme="dark"]{--bg:#171a1c;--panel:#1f2326;--ink:#e8e6df;--muted:#9aa0a6;--line:#363b3f;--accent:#7fb5a3;--accent-ink:#10201b;--code-bg:#0f1214;--code-ink:#e8e6df;--danger:#e08a8a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+h1.app{font:600 22px/1.2 system-ui,sans-serif;margin:0 0 16px;grid-column:1/-1}
+.col{min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
+label{display:block;font:500 13px system-ui,sans-serif;color:var(--muted);margin-bottom:6px}
+input,textarea{width:100%;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+textarea{resize:vertical;min-height:90px}
+textarea.code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:120px}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bhead span{font:600 14px system-ui,sans-serif}
+.tools button{font:13px system-ui,sans-serif;background:none;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:3px 8px;cursor:pointer;margin-left:4px}
+.tools button.del{color:var(--danger)}
+.tools button:disabled{opacity:.35;cursor:default}
+.adder{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adder b{font:500 14px system-ui,sans-serif;margin-right:4px}
+.adder button{font:500 14px system-ui,sans-serif;background:var(--panel);border:1px dashed var(--accent);color:var(--accent);border-radius:6px;padding:8px 12px;cursor:pointer}
+.adder button:hover{background:var(--accent);color:var(--accent-ink)}
+.empty{color:var(--muted);font:14px system-ui,sans-serif;margin:0 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.actions button{font:600 14px system-ui,sans-serif;border-radius:6px;padding:10px 16px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.actions button.alt{background:none;color:var(--accent)}
+.preview{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+@media(max-width:820px){.preview{position:static;max-height:none}}
+.post{padding:8px 4px}
+.post h1{font-size:34px;line-height:1.15;margin:0 0 8px}
+.post .lead{color:var(--muted);font-size:19px;margin:0 0 24px;font-style:italic}
+.post h2{font-size:24px;margin:28px 0 8px}
+.post p{margin:0 0 16px}
+.post pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:6px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 16px}
+.post .lang{font:12px system-ui,sans-serif;color:var(--muted);margin:0 0 4px}
+.ph{color:var(--muted);font:14px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="app">Blog builder</h1>
+
+  <div class="col">
+    <div class="panel">
+      <label for="title">Title</label>
+      <input id="title" placeholder="Your blog title">
+    </div>
+
+    <div id="blocks"></div>
+
+    <div class="panel">
+      <p id="emptyMsg" class="empty">Only the title is required. Add any of these, in any order:</p>
+      <div class="adder">
+        <button type="button" data-add="desc">Description</button>
+        <button type="button" data-add="sub">Subheading</button>
+        <button type="button" data-add="text">Paragraph</button>
+        <button type="button" data-add="code">Code</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="copyHtml">Copy HTML</button>
+        <button type="button" id="copyMd" class="alt">Copy Markdown</button>
+        <button type="button" id="dlHtml">Download .html</button>
+        <button type="button" id="dlMd" class="alt">Download .md</button>
+        <span id="status" class="ph" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col preview panel">
+    <div class="post" id="post"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var blocks=[], nextId=1;
+  var LABELS={desc:'Description',sub:'Subheading',text:'Paragraph',code:'Code'};
+  var blocksEl=document.getElementById('blocks'), postEl=document.getElementById('post'), titleEl=document.getElementById('title'), emptyMsg=document.getElementById('emptyMsg'), statusEl=document.getElementById('status');
+
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+  function addBlock(type){blocks.push({id:nextId++,type:type,value:'',lang:''});renderEditor();var last=blocksEl.querySelector('.panel:last-child textarea,.panel:last-child input');if(last)last.focus();renderPreview();}
+
+  function renderEditor(){
+    blocksEl.innerHTML='';
+    blocks.forEach(function(b,i){
+      var d=document.createElement('div');d.className='panel';
+      var field;
+      if(b.type==='sub'){field='<input data-f="value" placeholder="Subheading" value="'+esc(b.value)+'">';}
+      else if(b.type==='code'){field='<label>Language (optional)</label><input data-f="lang" placeholder="css, js, python…" value="'+esc(b.lang)+'" style="margin-bottom:10px"><label>Code</label><textarea class="code" data-f="value" spellcheck="false" placeholder="Paste your code here">'+esc(b.value)+'</textarea>';}
+      else {field='<textarea data-f="value" placeholder="'+(b.type==='desc'?'Short description of the post':'Write here')+'">'+esc(b.value)+'</textarea>';}
+      d.innerHTML='<div class="bhead"><span>'+LABELS[b.type]+'</span><span class="tools"><button type="button" data-act="up" '+(i===0?'disabled':'')+' aria-label="Move up">↑</button><button type="button" data-act="down" '+(i===blocks.length-1?'disabled':'')+' aria-label="Move down">↓</button><button type="button" class="del" data-act="del">Remove</button></span></div>'+field;
+      d.dataset.id=b.id;
+      blocksEl.appendChild(d);
+    });
+    emptyMsg.textContent=blocks.length?'Add another block:':'Only the title is required. Add any of these, in any order:';
+  }
+
+  function renderPreview(){
+    var h='';
+    var t=titleEl.value.trim();
+    h+= t?'<h1>'+esc(t)+'</h1>':'<p class="ph">Your title will appear here.</p>';
+    blocks.forEach(function(b){
+      if(!b.value.trim())return;
+      if(b.type==='desc')h+='<p class="lead">'+esc(b.value)+'</p>';
+      else if(b.type==='sub')h+='<h2>'+esc(b.value)+'</h2>';
+      else if(b.type==='text')h+=b.value.split(/\n{2,}/).map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';}).join('');
+      else if(b.type==='code'){if(b.lang.trim())h+='<p class="lang">'+esc(b.lang.trim())+'</p>';h+='<pre><code>'+esc(b.value)+'</code></pre>';}
+    });
+    postEl.innerHTML=h;save();
+  }
+
+  function toHtml(){
+    var h='';var t=titleEl.value.trim();
+    if(t)h+='<h1>'+esc(t)+'</h1>\n';
+    blocks.forEach(function(b){
+      if(!b.value.trim())return;
+      if(b.type==='desc')h+='<p><em>'+esc(b.value)+'</em></p>\n';
+      else if(b.type==='sub')h+='<h2>'+esc(b.value)+'</h2>\n';
+      else if(b.type==='text')h+=b.value.split(/\n{2,}/).map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';}).join('\n')+'\n';
+      else h+='<pre><code'+(b.lang.trim()?' class="language-'+esc(b.lang.trim())+'"':'')+'>'+esc(b.value)+'</code></pre>\n';
+    });
+    return h;
+  }
+  function toMd(){
+    var m='';var t=titleEl.value.trim();
+    if(t)m+='# '+t+'\n\n';
+    blocks.forEach(function(b){
+      if(!b.value.trim())return;
+      if(b.type==='desc')m+='_'+b.value.trim()+'_\n\n';
+      else if(b.type==='sub')m+='## '+b.value.trim()+'\n\n';
+      else if(b.type==='text')m+=b.value.trim()+'\n\n';
+      else m+='```'+b.lang.trim()+'\n'+b.value.replace(/\s+$/,'')+'\n```\n\n';
+    });
+    return m;
+  }
+
+  function copy(text,label){
+    function done(ok){statusEl.textContent=ok?label+' copied.':'Copy failed. Select the preview text instead.';setTimeout(function(){statusEl.textContent='';},2500);}
+    try{navigator.clipboard.writeText(text).then(function(){done(true);},function(){fallback();});}catch(e){fallback();}
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done(ok);}
+  }
+
+  document.querySelector('.adder').addEventListener('click',function(e){var t=e.target.dataset.add;if(t)addBlock(t);});
+  titleEl.addEventListener('input',renderPreview);
+  blocksEl.addEventListener('input',function(e){
+    var p=e.target.closest('.panel');if(!p)return;
+    var b=blocks.filter(function(x){return x.id==p.dataset.id;})[0];
+    if(b&&e.target.dataset.f){b[e.target.dataset.f]=e.target.value;renderPreview();}
+  });
+  blocksEl.addEventListener('click',function(e){
+    var act=e.target.dataset.act;if(!act)return;
+    var p=e.target.closest('.panel');var i=blocks.findIndex(function(x){return x.id==p.dataset.id;});
+    if(act==='del')blocks.splice(i,1);
+    else if(act==='up'&&i>0){var t=blocks[i];blocks[i]=blocks[i-1];blocks[i-1]=t;}
+    else if(act==='down'&&i<blocks.length-1){var t2=blocks[i];blocks[i]=blocks[i+1];blocks[i+1]=t2;}
+    renderEditor();renderPreview();
+  });
+  document.getElementById('copyHtml').addEventListener('click',function(){copy(toHtml(),'HTML');});
+  document.getElementById('copyMd').addEventListener('click',function(){copy(toMd(),'Markdown');});
+
+  function download(name,type,text){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([text],{type:type}));
+    a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+  }
+  function slug(){return (titleEl.value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))||'blog-post';}
+  document.getElementById('dlHtml').addEventListener('click',function(){
+    var doc='<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(titleEl.value.trim()||'Blog post')+'</title>\n<style>body{max-width:720px;margin:40px auto;padding:0 16px;font:18px/1.6 Georgia,serif}pre{background:#1d2327;color:#e8e6df;padding:14px;border-radius:6px;overflow-x:auto}</style>\n</head>\n<body>\n'+toHtml()+'</body>\n</html>\n';
+    download(slug()+'.html','text/html',doc);
+  });
+  document.getElementById('dlMd').addEventListener('click',function(){download(slug()+'.md','text/markdown',toMd());});
+
+  var KEY='blogBuilderDraft';
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify({title:titleEl.value,blocks:blocks,nextId:nextId}));}catch(e){}
+  }
+  try{
+    var saved=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(saved&&saved.blocks){titleEl.value=saved.title||'';blocks=saved.blocks;nextId=saved.nextId||blocks.length+1;}
+  }catch(e){}
+  renderEditor();renderPreview();
+})();
+</script>
+</body>
+</html>

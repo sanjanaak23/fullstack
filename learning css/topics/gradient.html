@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient</title>
+    <style>
+        body{
+            margin: 20px;
+            padding: 20px;
+        }
+        .grad{
+            height:250px;
+            width:250px;
+            background-image: linear-gradient(red,blue);
+            text-align: center ;
+            align-content: center;
+            transition: background-image linear 4s;
+            transition-timing-function: ease-in-out;
+        }
+        .grad:hover {
+            height: 200px;
+            width: 200px;
+            transition: width 2s, height 2s;
+            background-image: linear-gradient(#c0c0f2, #ebbfbf) 3s ;
+       }
+       .clr{
+        height:100px;
+        width:120px;
+        align-content: center;
+        text-align: center;
+        background-image: radial-gradient( red, pink);
+        transition: background-image 5s;
+       }
+       .clr:hover {
+            background-image: radial-gradient(rgb(157, 157, 243), rgb(185, 221, 185));            
+       }
+    </style>
+</head>
+<body>
+    <!-- gradient -->
+     <div class="grad">
+        <h1>grad+transition</h1>
+     </div>
+     <div class="clr">
+        <p>color changes</p>
+     </div>
+     <h3>hover over the image to see the tooltip inserted using the title attribute</h3>
+
+     <!-- tooltip -->
+      <img src="https://images.pexels.com/photos/32319577/pexels-photo-32319577.jpeg" alt="couldnot load the image" width="300px" height="200px" title="Aerial view of cove in Urla, Izmir, Turkey" />
+</body>
+</html>

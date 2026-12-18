@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>grids</title>
+    <style>
+        /* Add your CSS rules here or leave empty */
+        .container{
+            display:grid;
+            grid-template-columns:minmax(10px,1fr) minmax(10px 1fr);
+            grid-template-rows: 100px 200px 50px;
+        }
+        .box{
+            /* height:100px;
+            width:100px; */
+            margin:10px;
+            border:2px solid black; 
+            justify-self:stretch;
+        }
+        .box1{
+            background-color: #d02d2da2;
+        }
+        .box2{
+            background-color: #322dd0a2;
+        }
+        .box3{
+            background-color: #2dd0a7a2;
+        }
+        .box4{
+            background-color: #d02daaa2;
+        }
+        .box5{
+            background-color: #c8d02da2;
+        }
+    </style>
+</head>
+<body>
+     <!-- grid system -->
+      <div class="container">
+        <div class=" box box1"></div>
+        <div class=" box box2"></div>
+        <div class=" box box3"></div>
+        <div class=" box box4"></div>
+        <div class=" box box5"></div>
+      </div>
+</body>
+</html>

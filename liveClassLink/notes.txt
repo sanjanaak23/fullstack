@@ -1,0 +1,45 @@
+first we initiate the node environment
+
+then we install the dependencies including 
+    express 
+    nodemon
+    mongoose
+    dotenv
+    cors
+
+then we create app.js and server.js
+    app.js has application functionalities structure of app
+    server.js has info how server would routing also called index.js
+
+then we run this server and get the request using postman
+    for doing this we use postman open poostman and 
+    write the localhost address (URL) 
+    and the request we want to run (METHOD)
+    METHOD includes
+                    get
+                    post
+                    put
+                    delete
+                    head
+                    options
+
+then we create db.js file inside config folder
+    here we connect the database
+
+then we create a userModels.js file inside models folder
+    database ka structure
+    this contains database schema
+    data is in database only
+
+then we have controller 
+    this has logic of sending and receiving data
+    which contains a lot of functions ()=>{}
+    functions inclue 
+        create user
+        delete user
+        edit user
+    controller talks to routes and routes talk with app.js
+
+another file is routes
+    this has
+

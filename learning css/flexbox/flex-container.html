@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex container</title>
+    <style>
+        *{
+           margin:0px;
+        }
+        div{
+            border: 1px dotted black;
+        }
+        #one{
+            height:600px;
+            width:800px;
+            border:2px solid black;
+            display:inline-flex;
+            flex-direction: row;
+            flex-wrap:wrap-reverse;
+            justify-content: space-evenly;
+            align-items: flex-end;
+            align-content: flex-end;
+            gap:20px;
+        }
+        .f1{
+            background-color: #58414196;
+            height:200px;
+            width:200px;
+        }
+        .f2{
+            background-color: #b6595996;
+            height:200px;
+            width:200px;
+        }
+        .f3{
+            background-color: #e14a4a96;
+            height:200px;
+            width:200px;
+        }
+        .f4{
+            background-color: #f50f0f96;
+            height:200px;
+            width:200px;
+        }
+    </style>
+</head>
+<body>
+    <div id="one">
+        <div class="f1">flex one</div>
+        <div class="f2">flex two</div>
+        <div class="f3">flex three</div>
+        <div class="f4">flex four</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Height and Width</title>
+    <style>
+        p{
+            display:inline-block;
+            font-size: 20px;
+        }
+        .width{
+            min-width:20px; 
+            max-width:250px;
+            background-color: #9e35359e;
+            border: 2px solid black;
+            padding:20px;
+            margin:4px;
+        }
+        .height{
+            background-color: #9e35359e;
+            border: 2px solid black;
+            min-height: 20px;
+            max-height: 20px;
+            /* extra content than of ht 20px was hidden */
+            overflow: hidden;
+            width:250px;
+            padding:20px;
+            margin:4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- width -->
+    <p class="width">I’m all about building beautiful, responsive websites that actually feel like you — with just the right touch of elegance, empathy, and sass. </p>
+    <!-- height -->
+    <p class="height">I’m all about building beautiful, responsive websites that actually feel like you — with just the right touch of elegance, empathy, and sass. </p>
+    <!-- box -->
+     <p class="box">I’m all about building beautiful, responsive websites that actually feel like you — with just the right touch of elegance, empathy, and sass. </p>
+</body>
+</html>

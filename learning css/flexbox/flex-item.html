@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX ITEMS</title>
+    <style>
+        .box{
+            height: 100px;
+            width: 100px;
+            justify-content: center;
+            flex-basis:700px; 
+        }
+        #box1{
+            background-color: #b0b6eb;
+            /* order:100; */
+            flex-grow:2;
+        }
+        #box2{ 
+            background-color: #707be1;
+            flex-grow:20;
+        }
+        #box3{
+            background-color: #4959eb;
+            flex-shrink: 2;
+        }
+        #box4{
+            background-color: #071ff1;
+            flex-shrink: 20;
+        }
+        #box5{
+            background-color: #0208b0;
+            align-self: center;
+        }
+        .cont{
+            display: flex;
+            border: 2px solid black;
+            height:300px;
+        }  
+          
+          
+    </style>
+</head>
+<body>
+    <h1>flex item properties</h1>
+    <div class="cont">
+        <div class="box" id="box1">box one grow 2</div>
+        <div class="box" id="box2">box two grow 20</div>
+        <div class="box" id="box3">box three shrink 2</div>
+        <div class="box" id="box4">box four shrink 20</div>
+        <div class="box" id="box5">box five</div>
+    </div>
+</body>
+</html>

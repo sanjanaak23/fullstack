@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User registration</title>
+</head>
+<body>
+    <h1><u><i>a basic revison to make a responsive html form</i></u></h1>
+    <h1><i><u>used to show diff types of input</u></i>></h1>
+    <form method="post" target="blank">
+        <fieldset>
+              <legend>User Registration!!</legend>
+            <label for="name">Enter your username:</label>
+            <input type="text" id="name" placeholder="sanjana placeholder">
+            <br>
+            <label for="c">Enter your country</label>
+            <input type="text" id="c" readonly value="India read.onli.disabled" disabled>
+            <br>
+            <label for="e">Enter your email:</label>
+            <input type="text" id="e" value="a@gmail.comDefaultVal">
+            <br>
+            <label for="p">Enter your password:</label>
+            <input type="password" id="p" autofocus >
+            <br>
+            <label for="age">Enter your age</label>
+            <input type="number" id="age" min="18" max="28" >
+            <br>
+            Select your gender:
+            <br>
+            <label for="m">Male</label>
+            <input type="radio" id="m" class="g" value=male name="g">
+            <br>
+            <label for="f">Female</label>
+            <input type="radio" id="f" class="g" value="female" name="g">
+            <br>
+            <label for="t">Transgender</label>
+            <input type="radio" id="t" class="g" value="trans" name="g">
+            <br>
+            <input type="submit">
+        </fieldset>
+    </form>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- id -->
+    <p id="one">namastey</p>
+
+    <!-- class name -->
+    <ul>
+        <li class="tech">one</li>
+        <li class="tech">two</li>
+        <li class="tech">three</li>
+    </ul>
+
+    <!-- tagname -->
+    <h4>hey</h4>
+    <h4>hola</h4>
+    <h4>hie</h4>
+
+    <script>
+        // by id
+        let var1=document.getElementById("one");
+        console.log(var1);
+        console.log(var1.innerText);
+        console.log(var1.innerHTML);
+
+        // by class name
+        let var2 = document.getElementsByClassName("tech");
+        console.log(var2);
+        console.log(var2[2].innerText);
+        var2[2].innerText="node. js"
+        
+        // by tagname
+        let var3=document.getElementsByTagName("h4")
+        var3[2].innerText="hello pwians"
+        var3[2].style.color= "red"
+
+        // query selector
+        let var4= document.querySelector("#one")
+        let var5= document.querySelectorAll(".tech")
+        let var6= document.querySelector("h4")
+        console.log(var4.innerText)
+        console.log(var5);
+        
+        console.log(var5[1].innerText)
+        console.log(var6.innerText)
+
+        var5.className="hello"
+        var5.classList="hello hey hola"
+        console.log(var5)
+        var4.setAttribute("title","sanjana")
+
+    </script>
+</body>
+</html>

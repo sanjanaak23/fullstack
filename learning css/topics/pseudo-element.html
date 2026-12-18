@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo element</title>
+    <style>
+        body{
+            background-color: #fff8dc;
+        }
+        p::first-letter {
+            font-size: 2em;
+            color: #ff6347;
+            font-weight: bold;
+        }
+
+        p::first-line {
+            font-style: italic;
+            color: #4682b4; 
+        }
+
+        p::before {
+            content: "✨ ";
+            color: #392e19; 
+        }
+
+        p::after {
+            content: " SAANJH!! ";
+            color: #c33714a1; 
+        }
+        p::selection {
+            background-color: #1e1d19; 
+            color: #fcdcdc;
+        }
+        li::marker {
+            background-color: #978d31; 
+            color: #61e40f;
+            unicode-bidi:plaintext ;
+            font: cont-weight, bold;
+        }
+    </style>
+</head>
+<body>
+    <p>Hey bestie!</p> 
+
+    <p>I’m Sanjana — part-time techie, full-time dreamer, and your resident pastel-powered problem solver  </p> 
+    <p>I’m currently on my way to becoming a frontend queen  (React.js, you better behave)</p> 
+    <p>and when I’m not wrangling JavaScript or designing clean, aesthetic UI, you’ll probably find me sipping iced coffee, creating moodboards, or romanticizing my to-do list like the ✨ main character ✨</p> 
+    <p>I believe in working smart, staying soft, and showing up for my goals like a girlboss with glitter in her code 💻💖 a tech-savvy, heart-led girl chasing lakhs and leaving sparkles behind wherever she logs in 💫</p> 
+    <h1>I’m all about building beautiful, responsive websites that actually feel like you — with just the right touch of elegance, empathy, and sass. From soothing therapist pages to fun passion projects, I bring a vibe that’s both polished and playful. Add in a dash of curiosity (okay, a whole bottle), and you’ve got me.</h1>
+    <ul>
+        <li>first</li>
+        <li>first</li>
+        <li>first</li>
+        <li>first</li>
+        <li>first</li>
+        <li>first</li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,42 @@
+
+@media(max-width:600){
+    div::after{
+        content:"extra small devices";
+    }
+    body{
+        background-color: rgb(255, 179, 179);
+    }
+}
+@media(min-width:600px){
+    div::after{
+        content:"small devices";
+    }
+    body{
+        background-color: #bf7979;
+    }
+}
+@media(min-width:768px){
+    div::after{
+        content:"medium devices";
+    }
+    body{
+        background-color: #894f4f;
+    }
+}
+@media(min-width:992px){
+    div::after{
+        content:"large devices";
+    }
+    body{
+        background-color: #b83838;
+    }
+}
+@media(min-width:1200px){
+    div::after{
+        content:"extra large devices";
+    }
+    body{
+         background-color: #894f4f;
+    }
+}
+

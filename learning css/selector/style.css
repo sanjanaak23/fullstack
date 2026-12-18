@@ -1,0 +1,44 @@
+/* simple selector */
+/* universal selector */
+*{
+    padding:10;
+    margin:10;
+    background-color:rgb(218, 206, 241)
+}
+/* element selector */
+h2{
+    background-color: cornflowerblue;
+}
+/* class selector*/
+.four{
+    color: beige;
+    background-color:darkblue;
+}
+/* id selector */
+#dhruv{
+    background-color:darkgreen;
+    color:beige;
+}
+/* selector list */
+.one , .two  {
+    color:rgb(11, 11, 77);
+    background-color: blanchedalmond;
+}
+/* descendent selector */
+main p{
+    color:brown
+}
+main h1{
+    color:brown
+}
+/* child selector */
+h1>p {
+    background-color: aquamarine;
+}
+/* adj sibling selector */
+p+h5 {
+    background-color: rgb(214, 200, 52);
+}
+h1+p {
+    background-color: rgb(172, 134, 134);
+}

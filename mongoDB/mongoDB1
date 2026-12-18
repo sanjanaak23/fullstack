@@ -1,0 +1,365 @@
+PS E:\fullstack> mongosh
+Current Mongosh Log ID: 695d16c580b955a97b1e2620
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.10
+Using MongoDB:          8.2.3
+Using Mongosh:          2.5.10
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-01-06T15:41:06.969+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show databases
+admin    40.00 KiB
+config  108.00 KiB
+local    64.00 KiB
+test> show dbs;
+admin    40.00 KiB
+config  108.00 KiB
+local    64.00 KiB
+test>   show DBS;
+MongoshInvalidInputError: [COMMON-10001] 'DBS' is not a valid argument for "show".
+test> SHOW DBS;
+Uncaught:
+SyntaxError: Missing semicolon. (1:4)
+
+> 1 | SHOW DBS;
+    |     ^
+  2 |
+
+test> show dbs;
+admin    40.00 KiB
+config  104.00 KiB
+local    64.00 KiB
+test> use local;
+switched to db local
+local> Use local;
+Uncaught:
+SyntaxError: Missing semicolon. (1:3)
+
+> 1 | Use local;
+    |    ^
+  2 |
+
+local> use Local
+switched to db Local
+Local> use LOCAL;
+switched to db LOCAL
+LOCAL> show dbs;
+admin    40.00 KiB
+config  108.00 KiB
+local    64.00 KiB
+LOCAL> show collections;
+
+LOCAL> use config;
+switched to db config
+config> show collections;
+system.sessions
+config> use local
+switched to db local
+local> show collections
+startup_log
+local>  mongosh;
+ReferenceError: mongosh is not defined
+local> exit
+PS E:\fullstack> mongosh
+Current Mongosh Log ID: 695d2763dfc30a863e1e2620
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.10
+Using MongoDB:          8.2.3
+Using Mongosh:          2.5.10
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/      
+
+------
+   The server generated these startup warnings when booting
+   2026-01-06T15:41:06.969+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show collections;
+
+test> use local;
+switched to db local
+local> show collections;
+startup_log
+local> select * from startup_log;
+Uncaught:
+SyntaxError: Missing semicolon. (1:13)
+
+> 1 | select * from startup_log;
+    |              ^
+  2 |
+
+local> db.startup_log.find()
+[
+  {
+    _id: 'LAPTOP-ECB9EGOV-1767553651973',
+    hostname: 'LAPTOP-ECB9EGOV',
+    startTime: ISODate('2026-01-04T19:07:31.000Z'),
+    startTimeLocal: 'Mon Jan  5 00:37:31.973',
+    cmdLine: {
+      config: 'C:\\Program Files\\MongoDB\\Server\\8.2\\bin\\mongod.cfg',
+      net: { bindIp: '127.0.0.1', port: 27017 },
+      service: true,
+      storage: { dbPath: 'C:\\Program Files\\MongoDB\\Server\\8.2\\data' },
+      systemLog: {
+        destination: 'file',
+        logAppend: true,
+        path: 'C:\\Program Files\\MongoDB\\Server\\8.2\\log\\mongod.log'
+      }
+    },
+    pid: Long('109260'),
+    buildinfo: {
+      version: '8.2.3',
+      versionArray: [ 8, 2, 3, 0 ],
+      gitVersion: '36f41c9c30a2f13f834d033ba03c3463c891fb01',
+      targetMinOS: 'Windows 7/Windows Server 2008 R2',
+      modules: [],
+      allocator: 'tcmalloc-gperf',
+      javascriptEngine: 'mozjs',
+      sysinfo: 'deprecated',
+      openssl: { running: 'Windows SChannel' },
+      buildEnvironment: {
+        distmod: 'windows',
+        distarch: '',
+        cc: 'C:/Program Files/Microsoft Visual Studio/2022/Professional/VC/Tools/MSVC/14.31.31103/bin/HostX64/x64/cl.exe: version unknown',   
+        ccflags: '/nologo /DNOMINMAX /D_CRT_SECURE_NO_DEPRECATE /D_CRT_SECURE_NO_WARNINGS /bigobj /Zm500 /EHsc /wd4351 /wd4291 /wd4250 /wd4996 /std:c++20 /utf-8 /diagnostics:caret /errorReport:none /permissive- /Zc:__cplusplus /Zc:sizedDealloc /volatile:iso /fp:strict /showIncludes /O2 /Oy- /DNDEBUG /wd4117 -D__DATE__="redacted" -D__TIMESTAMP__="redacted" -D__TIME__="redacted" /Zc:inline /D_WIN32_WINNT=0x0A00 /DBOOST_USE_WINAPI_VERSION=0x0A00 /DNTDDI_VERSION=0x0A000000 -Isrc -I$(GENDIR)/src -I$(GENDIR)/src/mongo/db/modules/enterprise/src -Isrc/mongo/db/modules/enterprise/src -Isrc/third_party/valgrind/include /WX /W3 /Z7 /O2 /Oy- /wd4068 /wd4244 /wd4267 /wd4290 /wd4351 /wd4355 /wd4373 /wd4800 /wd4251 /wd4291 /we4013 /we4099 /we4930 /Gw /Gy /Zc:inline -Iexternal/windows_sasl/include',
+        cxx: 'None: version unknown',
+        cxxflags: '/nologo /DNOMINMAX /D_CRT_SECURE_NO_DEPRECATE /D_CRT_SECURE_NO_WARNINGS /bigobj /Zm500 /EHsc /wd4351 /wd4291 /wd4250 /wd4996 /std:c++20 /utf-8 /diagnostics:caret /errorReport:none /permissive- /Zc:__cplusplus /Zc:sizedDealloc /volatile:iso /fp:strict /showIncludes /O2 /Oy- /DNDEBUG /wd4117 -D__DATE__="redacted" -D__TIMESTAMP__="redacted" -D__TIME__="redacted" /Zc:inline /D_WIN32_WINNT=0x0A00 /DBOOST_USE_WINAPI_VERSION=0x0A00 /DNTDDI_VERSION=0x0A000000 -Isrc -I$(GENDIR)/src -I$(GENDIR)/src/mongo/db/modules/enterprise/src -Isrc/mongo/db/modules/enterprise/src -Isrc/third_party/valgrind/include /WX /W3 /Z7 /O2 /Oy- /wd4068 /wd4244 /wd4267 /wd4290 /wd4351 /wd4355 /wd4373 /wd4800 /wd4251 /wd4291 /we4013 /we4099 /we4930 /Gw /Gy /Zc:inline -Iexternal/windows_sasl/include',
+        linkflags: '/nologo /SUBSYSTEM:CONSOLE /MACHINE:X64 /NODEFAULTLIB:library /DEBUG /INCREMENTAL:NO /LARGEADDRESSAWARE /OPT:REF /LIBPATH:external/windows_sasl/lib bcrypt.lib Dnsapi.lib Crypt32.lib Version.lib Winmm.lib Iphlpapi.lib Pdh.lib kernel32.lib shell32.lib ws2_32.lib DbgHelp.lib Psapi.lib Secur32.lib',
+        target_arch: '',
+        target_os: 'windows',
+        cppdefines: 'BOOST_ALL_NO_LIB BOOST_ALL_NO_LIB _UNICODE UNICODE _SILENCE_CXX17_ALLOCATOR_VOID_DEPRECATION_WARNING _SILENCE_CXX17_OLD_ALLOCATOR_MEMBERS_DEPRECATION_WARNING _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING _SILENCE_ALL_CXX20_DEPRECATION_WARNINGS _CONSOLE _CRT_SECURE_NO_WARNINGS _ENABLE_EXTENDED_ALIGNED_STORAGE _SCL_SECURE_NO_WARNINGS NDEBUG BOOST_ENABLE_ASSERT_DEBUG_HANDLER BOOST_FILESYSTEM_NO_CXX20_ATOMIC_REF BOOST_LOG_NO_SHORTHAND_NAMES BOOST_LOG_USE_NATIVE_SYSLOG BOOST_LOG_WITHOUT_THREAD_ATTR BOOST_MATH_NO_LONG_DOUBLE_MATH_FUNCTIONS BOOST_SYSTEM_NO_DEPRECATED BOOST_THREAD_USES_DATETIME BOOST_THREAD_VERSION=5 ABSL_FORCE_ALIGNED_ACCESS PCRE2_STATIC SAFEINT_USE_INTRINSICS=0'    
+      },
+      bits: 64,
+      debug: false,
+      maxBsonObjectSize: Long('16777216'),
+      storageEngines: [ 'devnull', 'wiredTiger' ]
+    }
+  },
+  {
+    _id: 'LAPTOP-ECB9EGOV-1767561330311',
+    hostname: 'LAPTOP-ECB9EGOV',
+    startTime: ISODate('2026-01-04T21:15:30.000Z'),
+    startTimeLocal: 'Mon Jan  5 02:45:30.311',
+    cmdLine: {
+      config: 'C:\\Program Files\\MongoDB\\Server\\8.2\\bin\\mongod.cfg',
+      net: { bindIp: '127.0.0.1', port: 27017 },
+      service: true,
+      storage: { dbPath: 'C:\\Program Files\\MongoDB\\Server\\8.2\\data' },
+      systemLog: {
+        destination: 'file',
+        logAppend: true,
+        path: 'C:\\Program Files\\MongoDB\\Server\\8.2\\log\\mongod.log'
+      }
+    },
+    pid: Long('142820'),
+    buildinfo: {
+      version: '8.2.3',
+      versionArray: [ 8, 2, 3, 0 ],
+      gitVersion: '36f41c9c30a2f13f834d033ba03c3463c891fb01',
+      targetMinOS: 'Windows 7/Windows Server 2008 R2',
+      modules: [],
+      allocator: 'tcmalloc-gperf',
+      javascriptEngine: 'mozjs',
+      sysinfo: 'deprecated',
+      openssl: { running: 'Windows SChannel' },
+      buildEnvironment: {
+        distmod: 'windows',
+        distarch: '',
+        cc: 'C:/Program Files/Microsoft Visual Studio/2022/Professional/VC/Tools/MSVC/14.31.31103/bin/HostX64/x64/cl.exe: version unknown',   
+        ccflags: '/nologo /DNOMINMAX /D_CRT_SECURE_NO_DEPRECATE /D_CRT_SECURE_NO_WARNINGS /bigobj /Zm500 /EHsc /wd4351 /wd4291 /wd4250 /wd4996 /std:c++20 /utf-8 /diagnostics:caret /errorReport:none /permissive- /Zc:__cplusplus /Zc:sizedDealloc /volatile:iso /fp:strict /showIncludes /O2 /Oy- /DNDEBUG /wd4117 -D__DATE__="redacted" -D__TIMESTAMP__="redacted" -D__TIME__="redacted" /Zc:inline /D_WIN32_WINNT=0x0A00 /DBOOST_USE_WINAPI_VERSION=0x0A00 /DNTDDI_VERSION=0x0A000000 -Isrc -I$(GENDIR)/src -I$(GENDIR)/src/mongo/db/modules/enterprise/src -Isrc/mongo/db/modules/enterprise/src -Isrc/third_party/valgrind/include /WX /W3 /Z7 /O2 /Oy- /wd4068 /wd4244 /wd4267 /wd4290 /wd4351 /wd4355 /wd4373 /wd4800 /wd4251 /wd4291 /we4013 /we4099 /we4930 /Gw /Gy /Zc:inline -Iexternal/windows_sasl/include',
+        cxx: 'None: version unknown',
+        cxxflags: '/nologo /DNOMINMAX /D_CRT_SECURE_NO_DEPRECATE /D_CRT_SECURE_NO_WARNINGS /bigobj /Zm500 /EHsc /wd4351 /wd4291 /wd4250 /wd4996 /std:c++20 /utf-8 /diagnostics:caret /errorReport:none /permissive- /Zc:__cplusplus /Zc:sizedDealloc /volatile:iso /fp:strict /showIncludes /O2 /Oy- /DNDEBUG /wd4117 -D__DATE__="redacted" -D__TIMESTAMP__="redacted" -D__TIME__="redacted" /Zc:inline /D_WIN32_WINNT=0x0A00 /DBOOST_USE_WINAPI_VERSION=0x0A00 /DNTDDI_VERSION=0x0A000000 -Isrc -I$(GENDIR)/src -I$(GENDIR)/src/mongo/db/modules/enterprise/src -Isrc/mongo/db/modules/enterprise/src -Isrc/third_party/valgrind/include /WX /W3 /Z7 /O2 /Oy- /wd4068 /wd4244 /wd4267 /wd4290 /wd4351 /wd4355 /wd4373 /wd4800 /wd4251 /wd4291 /we4013 /we4099 /we4930 /Gw /Gy /Zc:inline -Iexternal/windows_sasl/include',
+        linkflags: '/nologo /SUBSYSTEM:CONSOLE /MACHINE:X64 /NODEFAULTLIB:library /DEBUG /INCREMENTAL:NO /LARGEADDRESSAWARE /OPT:REF /LIBPATH:external/windows_sasl/lib bcrypt.lib Dnsapi.lib Crypt32.lib Version.lib Winmm.lib Iphlpapi.lib Pdh.lib kernel32.lib shell32.lib ws2_32.lib DbgHelp.lib Psapi.lib Secur32.lib',
+        target_arch: '',
+        target_os: 'windows',
+        cppdefines: 'BOOST_ALL_NO_LIB BOOST_ALL_NO_LIB _UNICODE UNICODE _SILENCE_CXX17_ALLOCATOR_VOID_DEPRECATION_WARNING _SILENCE_CXX17_OLD_ALLOCATOR_MEMBERS_DEPRECATION_WARNING _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING _SILENCE_ALL_CXX20_DEPRECATION_WARNINGS _CONSOLE _CRT_SECURE_NO_WARNINGS _ENABLE_EXTENDED_ALIGNED_STORAGE _SCL_SECURE_NO_WARNINGS NDEBUG BOOST_ENABLE_ASSERT_DEBUG_HANDLER BOOST_FILESYSTEM_NO_CXX20_ATOMIC_REF BOOST_LOG_NO_SHORTHAND_NAMES BOOST_LOG_USE_NATIVE_SYSLOG BOOST_LOG_WITHOUT_THREAD_ATTR BOOST_MATH_NO_LONG_DOUBLE_MATH_FUNCTIONS BOOST_SYSTEM_NO_DEPRECATED BOOST_THREAD_USES_DATETIME BOOST_THREAD_VERSION=5 ABSL_FORCE_ALIGNED_ACCESS PCRE2_STATIC SAFEINT_USE_INTRINSICS=0'    
+      },
+      bits: 64,
+      debug: false,
+      maxBsonObjectSize: Long('16777216'),
+      storageEngines: [ 'devnull', 'wiredTiger' ]
+    }
+  },
+  {
+    _id: 'LAPTOP-ECB9EGOV-1767694268083',
+    hostname: 'LAPTOP-ECB9EGOV',
+    startTime: ISODate('2026-01-06T10:11:08.000Z'),
+    startTimeLocal: 'Tue Jan  6 15:41:08.083',
+    cmdLine: {
+      config: 'C:\\Program Files\\MongoDB\\Server\\8.2\\bin\\mongod.cfg',
+      net: { bindIp: '127.0.0.1', port: 27017 },
+      service: true,
+      storage: { dbPath: 'C:\\Program Files\\MongoDB\\Server\\8.2\\data' },
+      systemLog: {
+        destination: 'file',
+        logAppend: true,
+        path: 'C:\\Program Files\\MongoDB\\Server\\8.2\\log\\mongod.log'
+      }
+    },
+    pid: Long('28824'),
+    buildinfo: {
+      version: '8.2.3',
+      versionArray: [ 8, 2, 3, 0 ],
+      gitVersion: '36f41c9c30a2f13f834d033ba03c3463c891fb01',
+      targetMinOS: 'Windows 7/Windows Server 2008 R2',
+      modules: [],
+      allocator: 'tcmalloc-gperf',
+      javascriptEngine: 'mozjs',
+      sysinfo: 'deprecated',
+      openssl: { running: 'Windows SChannel' },
+      buildEnvironment: {
+        distmod: 'windows',
+        distarch: '',
+        cc: 'C:/Program Files/Microsoft Visual Studio/2022/Professional/VC/Tools/MSVC/14.31.31103/bin/HostX64/x64/cl.exe: version unknown',   
+        ccflags: '/nologo /DNOMINMAX /D_CRT_SECURE_NO_DEPRECATE /D_CRT_SECURE_NO_WARNINGS /bigobj /Zm500 /EHsc /wd4351 /wd4291 /wd4250 /wd4996 /std:c++20 /utf-8 /diagnostics:caret /errorReport:none /permissive- /Zc:__cplusplus /Zc:sizedDealloc /volatile:iso /fp:strict /showIncludes /O2 /Oy- /DNDEBUG /wd4117 -D__DATE__="redacted" -D__TIMESTAMP__="redacted" -D__TIME__="redacted" /Zc:inline /D_WIN32_WINNT=0x0A00 /DBOOST_USE_WINAPI_VERSION=0x0A00 /DNTDDI_VERSION=0x0A000000 -Isrc -I$(GENDIR)/src -I$(GENDIR)/src/mongo/db/modules/enterprise/src -Isrc/mongo/db/modules/enterprise/src -Isrc/third_party/valgrind/include /WX /W3 /Z7 /O2 /Oy- /wd4068 /wd4244 /wd4267 /wd4290 /wd4351 /wd4355 /wd4373 /wd4800 /wd4251 /wd4291 /we4013 /we4099 /we4930 /Gw /Gy /Zc:inline -Iexternal/windows_sasl/include',
+        cxx: 'None: version unknown',
+        cxxflags: '/nologo /DNOMINMAX /D_CRT_SECURE_NO_DEPRECATE /D_CRT_SECURE_NO_WARNINGS /bigobj /Zm500 /EHsc /wd4351 /wd4291 /wd4250 /wd4996 /std:c++20 /utf-8 /diagnostics:caret /errorReport:none /permissive- /Zc:__cplusplus /Zc:sizedDealloc /volatile:iso /fp:strict /showIncludes /O2 /Oy- /DNDEBUG /wd4117 -D__DATE__="redacted" -D__TIMESTAMP__="redacted" -D__TIME__="redacted" /Zc:inline /D_WIN32_WINNT=0x0A00 /DBOOST_USE_WINAPI_VERSION=0x0A00 /DNTDDI_VERSION=0x0A000000 -Isrc -I$(GENDIR)/src -I$(GENDIR)/src/mongo/db/modules/enterprise/src -Isrc/mongo/db/modules/enterprise/src -Isrc/third_party/valgrind/include /WX /W3 /Z7 /O2 /Oy- /wd4068 /wd4244 /wd4267 /wd4290 /wd4351 /wd4355 /wd4373 /wd4800 /wd4251 /wd4291 /we4013 /we4099 /we4930 /Gw /Gy /Zc:inline -Iexternal/windows_sasl/include',
+        linkflags: '/nologo /SUBSYSTEM:CONSOLE /MACHINE:X64 /NODEFAULTLIB:library /DEBUG /INCREMENTAL:NO /LARGEADDRESSAWARE /OPT:REF /LIBPATH:external/windows_sasl/lib bcrypt.lib Dnsapi.lib Crypt32.lib Version.lib Winmm.lib Iphlpapi.lib Pdh.lib kernel32.lib shell32.lib ws2_32.lib DbgHelp.lib Psapi.lib Secur32.lib',
+        target_arch: '',
+        target_os: 'windows',
+        cppdefines: 'BOOST_ALL_NO_LIB BOOST_ALL_NO_LIB _UNICODE UNICODE _SILENCE_CXX17_ALLOCATOR_VOID_DEPRECATION_WARNING _SILENCE_CXX17_OLD_ALLOCATOR_MEMBERS_DEPRECATION_WARNING _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING _SILENCE_ALL_CXX20_DEPRECATION_WARNINGS _CONSOLE _CRT_SECURE_NO_WARNINGS _ENABLE_EXTENDED_ALIGNED_STORAGE _SCL_SECURE_NO_WARNINGS NDEBUG BOOST_ENABLE_ASSERT_DEBUG_HANDLER BOOST_FILESYSTEM_NO_CXX20_ATOMIC_REF BOOST_LOG_NO_SHORTHAND_NAMES BOOST_LOG_USE_NATIVE_SYSLOG BOOST_LOG_WITHOUT_THREAD_ATTR BOOST_MATH_NO_LONG_DOUBLE_MATH_FUNCTIONS BOOST_SYSTEM_NO_DEPRECATED BOOST_THREAD_USES_DATETIME BOOST_THREAD_VERSION=5 ABSL_FORCE_ALIGNED_ACCESS PCRE2_STATIC SAFEINT_USE_INTRINSICS=0'    
+      },
+      bits: 64,
+      debug: false,
+      maxBsonObjectSize: Long('16777216'),
+      storageEngines: [ 'devnull', 'wiredTiger' ]
+    }
+  }
+]
+local> exit;
+PS E:\fullstack> mongosh
+Current Mongosh Log ID: 695d29252aa81060661e2620
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.10
+Using MongoDB:          8.2.3
+Using Mongosh:          2.5.10
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/      
+
+------
+   The server generated these startup warnings when booting
+   2026-01-06T15:41:06.969+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs;
+admin    40.00 KiB
+config  108.00 KiB
+local    64.00 KiB
+test> select config;
+Uncaught:
+SyntaxError: Missing semicolon. (1:6)
+
+> 1 | select config;
+    |       ^
+  2 |
+
+test> use config;
+switched to db config
+config> show collections;
+system.sessions
+config> db.system.sessions.find();
+[
+  {
+    _id: {
+      id: UUID('e74e5499-edbd-4d7e-ab27-26464a00c8b0'),
+      uid: Binary.createFromBase64('47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=', 0)
+    },
+    lastUse: ISODate('2026-01-06T15:24:01.801Z')
+  },
+  {
+    _id: {
+      id: UUID('64779e46-bfce-4e71-b41f-8640e9cc7ee4'),
+      uid: Binary.createFromBase64('47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=', 0)
+    },
+    lastUse: ISODate('2026-01-06T15:19:01.801Z')
+  }
+]
+config>  exit
+PS E:\fullstack> show dbs
+show : The term 'show' is not recognized as the name of a cmdlet, 
+function, script file, or operable program. Check the spelling of the  
+name, or if a path was included, verify that the path is correct and   
+try again.
+At line:1 char:1
++ show dbs
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (show:String) [], Comma  
+   ndNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS E:\fullstack> mongosh
+Current Mongosh Log ID: 695d29ec2b34930c3d1e2620
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.10
+Using MongoDB:          8.2.3
+Using Mongosh:          2.5.10
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/      
+
+------
+   The server generated these startup warnings when booting
+   2026-01-06T15:41:06.969+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs
+admin    40.00 KiB
+config  108.00 KiB
+local    64.00 KiB
+test> use admin;
+switched to db admin
+admin> show collections;
+system.version
+admin> db.system.version.find();
+[ { _id: 'featureCompatibilityVersion', version: '8.2' } ]
+admin> mongosh;
+ReferenceError: mongosh is not defined
+admin> show dbs;
+admin   40.00 KiB
+config  96.00 KiB
+local   64.00 KiB
+admin> use university;
+switched to db university
+university> show dbs;
+admin   40.00 KiB
+config  96.00 KiB
+local   64.00 KiB
+university> db.createcollection ("students");
+TypeError: db.createcollection is not a function
+university>  db.createCollection ("students");
+{ ok: 1 }
+university>  show dbs;
+admin       40.00 KiB
+config      72.00 KiB
+local       64.00 KiB
+university   8.00 KiB
+university>  db. students.insertOne {name: "sanjana", standard:"12", marks:"94", age:17, rollno: 2312}
+Uncaught:
+SyntaxError: Missing semicolon. (1:23)
+
+> 1 |  db. students.insertOne {name: "sanjana", standard:"12", marks:"94", age:17, rollno: 2312}
+    |                        ^
+  2 |
+
+university> db.students.find()
+
+university> University.students.find();
+ReferenceError: University is not defined
+university> db.students.find();
+university> db.students.insertOne ({name: "sanjana", standard:"12", marks:"94", age:17, rollno: 2312}) ;
+{
+  acknowledged: true,
+  insertedId: ObjectId('695d3b422b34930c3d1e2621')
+}
+university> db.students.find();
+[
+  {
+    _id: ObjectId('695d3b422b34930c3d1e2621'),
+    name: 'sanjana',
+    standard: '12',
+    marks: '94',
+    age: 17,
+    rollno: 2312
+  }
+]
+university>

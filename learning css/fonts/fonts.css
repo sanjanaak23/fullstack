@@ -1,0 +1,14 @@
+body{
+    background-color: #808080;
+    font-size: 40px;
+}
+h1{
+    font-family: "Kapakana", cursive;
+    color: #b9b9ed;
+}
+p{
+    font-family: "Kapakana", cursive;
+    color: #b9b9ed;
+    font-size: 40px;
+    line-height: 1.5;
+}

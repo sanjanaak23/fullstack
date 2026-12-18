@@ -1,0 +1,14 @@
+body{
+    height: 100vh;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button{
+    padding:10px;
+    font-size: xx-large;
+    border-radius: 25px;
+    background-color: #e3e1e1;
+}
+

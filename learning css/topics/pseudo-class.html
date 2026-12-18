@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pseudo class</title>
+    <style>
+        /* hover using tagname */
+        p:hover{
+            background-color: black;
+            color: white;
+            font-size: 20px;
+            display: inline-block;
+        }
+        /* hover using classname */
+        .hover:hover{
+            background-color: pink;
+            color: rgb(15, 14, 14);
+            font-size: 20px;
+            display: inline-block;
+        }
+        /* focus */
+        input:focus{
+            display: block;
+            background-color: lightblue;
+            color: rgb(74, 24, 24);
+            outline: 1px solid rgb(27, 27, 92);
+            font-size:20px;
+        }
+        /* anchor tag active visited */
+        a:hover{
+            color: red;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:active{
+            color: green;
+            text-decoration: underline;
+        }
+        a:visited{
+            color: rgb(51, 51, 75);
+            text-decoration: none;
+        }
+        /* first child and nth child */
+        li:first-child{
+            background-color: #e9868684;
+            color: rgb(32, 33, 33);
+            padding: 10px;
+            font-weight: bold;
+        }
+        li:nth-child(3){
+            background-color: #d9d9d9;
+            color: rgb(32, 33, 33);
+            padding: 10px;
+            font-weight: bold;
+        }
+        li:nth-child(even){
+            background-color: #bfbfbf;
+            color: rgb(32, 33, 33);
+            padding: 10px;
+            font-weight: bold;
+        }
+    </style> 
+</head>
+<body>
+    <!-- ?hover -->
+    <p>hey this is a website where i am discovering the hover feature</p>
+    <p class="hover">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nesciunt, aspernatur.</p>
+    <!-- focus -->
+    <label for="myInput">Enter text:</label>
+    <input type="text" id="myInput" name="myInput" placeholder="Type here..." title="Type your text here">
+
+    <hr>
+
+    <!-- a tag hover active and visited -->
+    <a href="https://google.com" target="_blank" rel="noopener">google</a>
+
+    <!-- first child -->
+    <ul>
+        <li>first</li>
+        <li>second</li>
+        <li>third</li>
+        <li>fourth</li>
+        <li>fifth</li>
+        <li>sixth</li>
+        <li>seventh</li>
+    </ul>
+</body>
+</html>

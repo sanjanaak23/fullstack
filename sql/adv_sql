@@ -1,0 +1,247 @@
+ mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| lco_films          |
+| movies             |
+| movies_database    |
+| movies_db_pw       |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+10 rows in set (0.153 sec)
+
+mysql> use lco_films;
+Database changed
+mysql> elect* from actors;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'elect* from actors' at line 1
+mysql> select *from actor;
++----------+------------+--------------+------------+---------------------+
+| actor_id | first_name | last_name    | address_id | last_update         |
++----------+------------+--------------+------------+---------------------+
+|        1 | Sanjana    | Stormbreaker |          1 | 2025-12-06 00:04:51 |
+|        2 | Aarav      | CoolKid      |          2 | 2025-12-06 00:04:51 |
+|        3 | Myra       | Daydreamer   |          3 | 2025-12-06 00:04:51 |
+|        4 | Kabir      | SoftHeart    |          1 | 2025-12-06 00:04:51 |
+|        5 | Aadhya     | GlowUp       |          2 | 2025-12-06 00:04:51 |
+|        6 | Reyansh    | Hustler      |          3 | 2025-12-06 00:04:51 |
+|        7 | Ira        | CalmSoul     |          1 | 2025-12-06 00:04:51 |
+|        8 | Arnav      | Overthinker  |          2 | 2025-12-06 00:04:51 |
+|        9 | Kiara      | Sunshine     |          3 | 2025-12-06 00:04:51 |
+|       10 | Ishaan     | CodeWizard   |          1 | 2025-12-06 00:04:51 |
++----------+------------+--------------+------------+---------------------+
+10 rows in set (0.011 sec)
+
+mysql> select * from address;
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+| address_id | address                 | address2 | district  | city_id | postal_code | phone      | last_update         |
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+|          1 | 12 Filter Coffee Street | NULL     | Bengaluru |     101 | 560010      | 9876512345 | 2025-12-06 00:05:04 |
+|          2 | 88 Maggi Midnight Lane  | NULL     | Bengaluru |     101 | 560011      | 9811112233 | 2025-12-06 00:05:04 |
+|          3 | 42 Manifestation Marg   | NULL     | Mumbai    |     102 | 400021      | 9988776600 | 2025-12-06 00:05:04 |
+|          4 | 19 Auto Rickshaw Chowk  | NULL     | Mumbai    |     102 | 400022      | 9123456677 | 2025-12-06 00:05:04 |
+|          5 | 77 Masala Chai Avenue   | NULL     | Delhi     |     103 | 110055      | 9000090009 | 2025-12-06 00:05:04 |
+|          6 | 3 Vada Pav Gully        | NULL     | Mumbai    |     102 | 400003      | 9990001112 | 2025-12-06 00:05:04 |
+|          7 | 51 Drama-Free Nagar     | NULL     | Pune      |     104 | 411045      | 8200001111 | 2025-12-06 00:05:04 |
+|          8 | 90 Cozy Blanket Road    | NULL     | Pune      |     104 | 411046      | 8301234566 | 2025-12-06 00:05:04 |
+|          9 | 29 Quiet Girl Path      | NULL     | Kolkata   |     105 | 700090      | 7447447447 | 2025-12-06 00:05:04 |
+|         10 | 56 Soft Era Villa       | NULL     | Kolkata   |     105 | 700091      | 7223339991 | 2025-12-06 00:05:04 |
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+10 rows in set (0.018 sec)
+
+mysql> select * from city;
++---------+------------+------------+---------------------+
+| city_id | city       | country_id | last_update         |
++---------+------------+------------+---------------------+
+|       1 | Mumbai     |          1 | 2025-12-06 13:00:16 |
+|       2 | Delhi      |          1 | 2025-12-06 13:00:16 |
+|       3 | Bengaluru  |          1 | 2025-12-06 13:00:16 |
+|       4 | Kolkata    |          1 | 2025-12-06 13:00:16 |
+|       5 | Chennai    |          1 | 2025-12-06 13:00:16 |
+|       6 | Hyderabad  |          1 | 2025-12-06 13:00:16 |
+|       7 | Pune       |          1 | 2025-12-06 13:00:16 |
+|       8 | Jaipur     |          1 | 2025-12-06 13:00:16 |
+|       9 | Lucknow    |          1 | 2025-12-06 13:00:16 |
+|      10 | Chandigarh |          1 | 2025-12-06 13:00:16 |
++---------+------------+------------+---------------------+
+10 rows in set (0.013 sec)
+
+mysql> delete * from city where city_id=1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7 OR 8 OR 9 OR 10;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '* from city where city_id=1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7 OR 8 OR 9 OR 10' at line 1
+mysql> DELETE FROM CITY WHERE CITY_ID IN (1,2,3,4,5,6,8,9,10);
+Query OK, 9 rows affected (0.174 sec)
+
+mysql> select * from city limit 4 ;
++---------+------+------------+---------------------+
+| city_id | city | country_id | last_update         |
++---------+------+------------+---------------------+
+|       7 | Pune |          1 | 2025-12-06 13:00:16 |
++---------+------+------------+---------------------+
+1 row in set (0.012 sec)
+
+mysql> INSERT INTO city (city_id, city, country_id)VALUES(101, 'Bengaluru', 1),(102, 'Mumbai',    1),(103, 'Delhi',     1),(104, 'Pune',      1),(105, 'Kolkata',   1);
+Query OK, 5 rows affected (0.161 sec)
+Records: 5  Duplicates: 0  Warnings: 0  
+
+mysql> select first_name, address, city FROM actor JOIN address ON actor.address_id=address.address_id JOIN city ON adress.city_id=city.cit
+y_id;
+ERROR 1054 (42S22): Unknown column 'adress.city_id' in 'on clause'
+mysql>  select first_name, address, city FROM actor JOIN address ON actor.address_id=address.address_id JOIN city ON address.city_id=city.c
+ity_id;
++------------+-------------------------+-----------+
+| first_name | address                 | city      |
++------------+-------------------------+-----------+
+| Sanjana    | 12 Filter Coffee Street | Bengaluru |
+| Aarav      | 88 Maggi Midnight Lane  | Bengaluru |
+| Myra       | 42 Manifestation Marg   | Mumbai    |
+| Kabir      | 12 Filter Coffee Street | Bengaluru |  
+| Aadhya     | 88 Maggi Midnight Lane  | Bengaluru |
+| Reyansh    | 42 Manifestation Marg   | Mumbai    |
+| Ira        | 12 Filter Coffee Street | Bengaluru |
+| Arnav      | 88 Maggi Midnight Lane  | Bengaluru |
+| Kiara      | 42 Manifestation Marg   | Mumbai    |
+| Ishaan     | 12 Filter Coffee Street | Bengaluru |
++------------+-------------------------+-----------+
+10 rows in set (0.012 sec)
+
+mysql> select first_name, last_name, address, district FROM actor RIGHT OUTER JOIN address ON actor.address_id=address.address_id; 
++------------+--------------+-------------------------+-----------+
+| first_name | last_name    | address                 | district  |
++------------+--------------+-------------------------+-----------+
+| Ishaan     | CodeWizard   | 12 Filter Coffee Street | Bengaluru |
+| Ira        | CalmSoul     | 12 Filter Coffee Street | Bengaluru |
+| Kabir      | SoftHeart    | 12 Filter Coffee Street | Bengaluru |
+| Sanjana    | Stormbreaker | 12 Filter Coffee Street | Bengaluru |
+| Arnav      | Overthinker  | 88 Maggi Midnight Lane  | Bengaluru |
+| Aadhya     | GlowUp       | 88 Maggi Midnight Lane  | Bengaluru |
+| Aarav      | CoolKid      | 88 Maggi Midnight Lane  | Bengaluru |
+| Kiara      | Sunshine     | 42 Manifestation Marg   | Mumbai    |
+| Reyansh    | Hustler      | 42 Manifestation Marg   | Mumbai    |
+| Myra       | Daydreamer   | 42 Manifestation Marg   | Mumbai    |
+| NULL       | NULL         | 19 Auto Rickshaw Chowk  | Mumbai    |
+| NULL       | NULL         | 77 Masala Chai Avenue   | Delhi     |
+| NULL       | NULL         | 3 Vada Pav Gully        | Mumbai    |
+| NULL       | NULL         | 51 Drama-Free Nagar     | Pune      |
+| NULL       | NULL         | 90 Cozy Blanket Road    | Pune      |
+| NULL       | NULL         | 29 Quiet Girl Path      | Kolkata   |
+| NULL       | NULL         | 56 Soft Era Villa       | Kolkata   |
++------------+--------------+-------------------------+-----------+
+17 rows in set (0.286 sec)
+
+mysql>  select first_name, last_name, address, district FROM actor LEFT OUTER JOIN address ON actor.address_id=address.address_id; 
++------------+--------------+-------------------------+-----------+
+| first_name | last_name    | address                 | district  |
++------------+--------------+-------------------------+-----------+
+| Sanjana    | Stormbreaker | 12 Filter Coffee Street | Bengaluru |
+| Aarav      | CoolKid      | 88 Maggi Midnight Lane  | Bengaluru |
+| Myra       | Daydreamer   | 42 Manifestation Marg   | Mumbai    |
+| Kabir      | SoftHeart    | 12 Filter Coffee Street | Bengaluru |
+| Aadhya     | GlowUp       | 88 Maggi Midnight Lane  | Bengaluru |
+| Reyansh    | Hustler      | 42 Manifestation Marg   | Mumbai    |
+| Ira        | CalmSoul     | 12 Filter Coffee Street | Bengaluru |
+| Arnav      | Overthinker  | 88 Maggi Midnight Lane  | Bengaluru |
+| Kiara      | Sunshine     | 42 Manifestation Marg   | Mumbai    |
+| Ishaan     | CodeWizard   | 12 Filter Coffee Street | Bengaluru |
++------------+--------------+-------------------------+-----------+
+10 rows in set (0.135 sec)
+
+mysql> select * from actor limit 4;
++----------+------------+--------------+------------+---------------------+
+| actor_id | first_name | last_name    | address_id | last_update         |
++----------+------------+--------------+------------+---------------------+
+|        1 | Sanjana    | Stormbreaker |          1 | 2025-12-06 00:04:51 |
+|        2 | Aarav      | CoolKid      |          2 | 2025-12-06 00:04:51 |
+|        3 | Myra       | Daydreamer   |          3 | 2025-12-06 00:04:51 |
+|        4 | Kabir      | SoftHeart    |          1 | 2025-12-06 00:04:51 |
++----------+------------+--------------+------------+---------------------+
+4 rows in set (0.054 sec)
+
+mysql> update from actor set name="arnav rayzada" where actor_id=2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from actor set name="arnav rayzada" where actor_id=2' at line 1
+mysql> update actor set name="arnav rayzada" where actor_id=2;     
+ERROR 1054 (42S22): Unknown column 'name' in 'field list'
+mysql> update from actor set first_name="arnav rayzada" where actor_id=2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from actor set first_name="arnav rayzada" where actor_id=2' at line 1
+mysql> update actor set first_name="arnav rayzada" where actor_id=2;     
+Query OK, 1 row affected (0.189 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from actor limit 4;
++----------+---------------+--------------+------------+---------------------+
+| actor_id | first_name    | last_name    | address_id | last_update         |
++----------+---------------+--------------+------------+---------------------+
+|        1 | Sanjana       | Stormbreaker |          1 | 2025-12-06 00:04:51 |
+|        2 | arnav rayzada | CoolKid      |          2 | 2025-12-06 18:05:36 |
+|        3 | Myra          | Daydreamer   |          3 | 2025-12-06 00:04:51 |
+|        4 | Kabir         | SoftHeart    |          1 | 2025-12-06 00:04:51 |
++----------+---------------+--------------+------------+---------------------+
+4 rows in set (0.010 sec)
+
+mysql> insert into actor (first_name,last_name,address_id) values ("sanju","samson",1);
+Query OK, 1 row affected (0.156 sec)
+
+mysql> select* from actor;
++----------+---------------+--------------+------------+---------------------+
+| actor_id | first_name    | last_name    | address_id | last_update         |
++----------+---------------+--------------+------------+---------------------+
+|        1 | Sanjana       | Stormbreaker |          1 | 2025-12-06 00:04:51 |
+|        2 | arnav rayzada | CoolKid      |          2 | 2025-12-06 18:05:36 |
+|        3 | Myra          | Daydreamer   |          3 | 2025-12-06 00:04:51 |
+|        4 | Kabir         | SoftHeart    |          1 | 2025-12-06 00:04:51 |
+|        5 | Aadhya        | GlowUp       |          2 | 2025-12-06 00:04:51 |
+|        6 | Reyansh       | Hustler      |          3 | 2025-12-06 00:04:51 |
+|        7 | Ira           | CalmSoul     |          1 | 2025-12-06 00:04:51 |
+|        8 | Arnav         | Overthinker  |          2 | 2025-12-06 00:04:51 |
+|        9 | Kiara         | Sunshine     |          3 | 2025-12-06 00:04:51 |
+|       10 | Ishaan        | CodeWizard   |          1 | 2025-12-06 00:04:51 |
+|       11 | sanju         | samson       |          1 | 2025-12-06 18:09:33 |
++----------+---------------+--------------+------------+---------------------+
+11 rows in set (0.010 sec)
+
+mysql> insert into actor (first_name,last_name,address_id) values ("saanjh","sam",5);  
+Query OK, 1 row affected (0.123 sec)
+
+mysql> select * from actors;
+ERROR 1146 (42S02): Table 'lco_films.actors' doesn't exist
+mysql> select * from actor;
++----------+---------------+--------------+------------+---------------------+
+| actor_id | first_name    | last_name    | address_id | last_update         |
++----------+---------------+--------------+------------+---------------------+
+|        1 | Sanjana       | Stormbreaker |          1 | 2025-12-06 00:04:51 |
+|        2 | arnav rayzada | CoolKid      |          2 | 2025-12-06 18:05:36 |
+|        3 | Myra          | Daydreamer   |          3 | 2025-12-06 00:04:51 |
+|        4 | Kabir         | SoftHeart    |          1 | 2025-12-06 00:04:51 |
+|        5 | Aadhya        | GlowUp       |          2 | 2025-12-06 00:04:51 |
+|        6 | Reyansh       | Hustler      |          3 | 2025-12-06 00:04:51 |
+|        7 | Ira           | CalmSoul     |          1 | 2025-12-06 00:04:51 |
+|        8 | Arnav         | Overthinker  |          2 | 2025-12-06 00:04:51 |
+|        9 | Kiara         | Sunshine     |          3 | 2025-12-06 00:04:51 |
+|       10 | Ishaan        | CodeWizard   |          1 | 2025-12-06 00:04:51 |
+|       11 | sanju         | samson       |          1 | 2025-12-06 18:09:33 |
+|       12 | saanjh        | sam          |          5 | 2025-12-06 18:10:34 |
++----------+---------------+--------------+------------+---------------------+
+12 rows in set (0.008 sec)
+
+mysql> insert into actor (first_name,last_name,address_id) values ("saanjh","sam",522);
+Query OK, 1 row affected (0.081 sec)
+
+mysql> select* from address;
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+| address_id | address                 | address2 | district  | city_id | postal_code | phone      | last_update         |
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+|          1 | 12 Filter Coffee Street | NULL     | Bengaluru |     101 | 560010      | 9876512345 | 2025-12-06 00:05:04 |
+|          2 | 88 Maggi Midnight Lane  | NULL     | Bengaluru |     101 | 560011      | 9811112233 | 2025-12-06 00:05:04 |
+|          3 | 42 Manifestation Marg   | NULL     | Mumbai    |     102 | 400021      | 9988776600 | 2025-12-06 00:05:04 |
+|          4 | 19 Auto Rickshaw Chowk  | NULL     | Mumbai    |     102 | 400022      | 9123456677 | 2025-12-06 00:05:04 |
+|          5 | 77 Masala Chai Avenue   | NULL     | Delhi     |     103 | 110055      | 9000090009 | 2025-12-06 00:05:04 |
+|          6 | 3 Vada Pav Gully        | NULL     | Mumbai    |     102 | 400003      | 9990001112 | 2025-12-06 00:05:04 |
+|          7 | 51 Drama-Free Nagar     | NULL     | Pune      |     104 | 411045      | 8200001111 | 2025-12-06 00:05:04 |
+|          8 | 90 Cozy Blanket Road    | NULL     | Pune      |     104 | 411046      | 8301234566 | 2025-12-06 00:05:04 |
+|          9 | 29 Quiet Girl Path      | NULL     | Kolkata   |     105 | 700090      | 7447447447 | 2025-12-06 00:05:04 |
+|         10 | 56 Soft Era Villa       | NULL     | Kolkata   |     105 | 700091      | 7223339991 | 2025-12-06 00:05:04 |
++------------+-------------------------+----------+-----------+---------+-------------+------------+---------------------+
+10 rows in set (0.014 sec)

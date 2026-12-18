@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .di{
+            padding:auto;
+            margin:auto;
+            width:200px;
+            height:200px;
+            background-image: url(https://images.pexels.com/photos/32440661/pexels-photo-32440661.jpeg );
+            background-repeat: repeat;
+            background-size: 200px 200px;
+
+            animation-name: bgchange;
+            animation-duration: 2s;
+            animation-delay:1s;
+            position:relative;
+            animation-direction: reverse;
+
+
+        }
+        @keyframes bgchange{
+            from{
+                background-image: url(https://images.pexels.com/photos/32440661/pexels-photo-32440661.jpeg ); 
+                top: 0px;
+                left : 0px;     
+            }
+            to{
+                background-image: url(https://images.pexels.com/photos/20409347/pexels-photo-20409347.jpeg);
+                top:200px;
+                left:200px;
+            }
+        }
+
+        .sq{
+            height:100px;
+            width:100px;
+            background-color: #e24b4b;
+            animation:square;
+            animation-duration:3s;
+            position:relative;
+            animation-iteration-count: infinite;
+            animation-direction: alternate-reverse;
+        }
+        @keyframes square{
+            0%{
+                background-color: pink;
+                top:0px;
+                left:0px;
+            }
+            25%{
+                background-color: pink;
+                top:0px;
+                left:100px;
+            }
+            50%{
+                background-color: rgb(146, 146, 227);
+                top:100px;
+                left:100px;
+            }
+            75%{
+                background-color: rgb(241, 177, 241) ;
+                top:100px;
+                left:0px;
+            }
+            100%{
+                background-color: peachpuff ;
+                top:0px;
+                left:0px;
+            }
+        }
+        #ease{
+            animation-timing-function: ease;
+        }
+        #ease-in{
+            animation-timing-function: ease-in;
+        }
+        #ease-in-out{
+            animation-timing-function: ease-in-out;
+        }
+    </style>
+    
+</head>
+<body>
+    <div>
+        <p class="di" title="animated div">this is going to be animated</p>
+    </div>
+    <div class="sq">
+        <p>this is square</p>
+    </div>
+    <div id="ease" class="sq">ease</div>
+    <div id="ease-in" class="sq">ease-in</div>
+    <div id="ease-in-out" class="sq">ease-in-out</div>
+</body>
+</html>

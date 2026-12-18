@@ -1,0 +1,20 @@
+initiated node env using npm init -y
+
+installed dependencies "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "email-validator": "^2.0.4",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.1.4",
+    "nodemon": "^3.1.11"
+npm i cookie-parser cors dotenv email-validator express jsonwebtoken mongoose web-token --save
+
+then create two files
+    index.js -create server
+    app.js -create app functionalities
+
+then we create authRoute.js file inside router folder
+    and define auth and routing over here
+

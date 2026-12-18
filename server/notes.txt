@@ -1,0 +1,70 @@
+//http module lec 1 
+
+const http= require('http');
+const server=http.createServer((req,res)=>{
+    if (req.url ==='/'){
+        res.write('<h1>Welcome to the Home Page</h1>');
+    } else if (req.url ==='/about'){
+        res.write('<h1>About Us</h1>');
+    }
+    res.end();
+})
+server.listen(5000);
+console.log('server running on localhost 5000');
+
+ 
+
+
+//server using http module in node lec2
+
+//1. BASIC TEXT RESPONSE WHERE STATUS IS 200 WHICH INDICATES A SUCCESSFUL REQUEST
+
+const http=require('http');
+
+const PORT= 3020;
+const HOSTNAME= 'localhost';
+
+const server=http.createServer((req,res) => {
+    res.statusCode= 200;
+    res.setHeader('Content-Type', 'text/plain'); 
+    res.end("node server created by sanjana!");
+});
+server.listen ((PORT), () => {
+    console.log(`server running at ${HOSTNAME}:${PORT}`);
+});
+
+2. BASIC MIXED(application/json) RESPONSE WHERE STATUS IS 500 WHICH INDICATES AN UNSUCCESSFUL REQUEST
+
+const http=require('http');
+
+const PORT= 3022;
+const HOSTNAME= 'localhost';
+
+const server=http.createServer((req,res) => {
+    res.statusCode= 500;
+    res.setHeader('Content-Type', 'application/json'); 
+    res.end(JSON.stringify({ error: "server error!" }));
+});
+server.listen ((PORT), () => {
+    console.log(`server running at ${HOSTNAME}:${PORT}`);
+});
+
+3. SERVER TO SERVER REQUEST
+
+//server to server data request handling
+const https = require('https');
+
+const options = {
+    hostname: 'fakestoreapi.com',
+    path: '/products/',
+    method: 'GET',
+}
+const req = https.request(options, (apiRes) => {
+    apiRes.on('data', (data) => {
+        console.log(data.toString());
+    });
+    apiRes.on('error', (e) => {
+        console.log(e);
+    });
+});
+req.end(); 

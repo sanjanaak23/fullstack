@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Part Three</title>
+</head>
+<body>
+    <h1>heloo bachoo - pwskillss</h1>
+    <p id="js"></p>
+
+    <!-- button -->
+    <button onclick="hey()"">log in</button>
+
+    <script>
+        document.addEventListener("dblclick", hello)
+        function hello(){
+            document.getElementById("js").innerText="namaste bacho"
+        }
+
+        // button 
+        function hey(){
+            document.getElementsByTagName("button")[0].innerText="logged in"
+            document.getElementsByTagName("button")[0].style.border= "2px solid black"
+            document.getElementsByTagName("button")[0].style.color="pink"
+            document.getElementsByTagName("button")[0].style.fontSize="50px"
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>first document showing css</title>
+    <!-- internal css -->
+    <style>
+        #header{
+            color:aliceblue;
+            background-color: rgb(58, 25, 25);
+            padding:4px;
+            border:2px solid rgb(214, 8, 8);
+        }
+        header{
+        color:rgb(53, 105, 105);
+        }
+    </style>
+    <link rel="stylesheet" href="1.css">
+</head>
+
+
+<body> 
+    <header>
+        <h1>head of the document</h1>
+    </header>
+    <main>
+        <!-- inline css -->
+        <h1 style="color:rgb(110, 31, 31) ">hello duniyah!</h1> 
+    </main>
+    <section>
+        <h1 id="header">internal css</h1>
+        <p class="paragraph">the class and id are used to select the html elements and assign css properties to them.</p>
+        <p class="paragraph">you can give same class name to different evelements whom you want to have same font size or font color and provide the css properties against them either in style tag of internal css or by taking just the class name in external css file</p>
+        <p id="unique">The ids must be unique. two id cannot have the same value.</p>
+        <p class="paragraph">while defining the css you must use <b><u>.</u></b>before a <b>class name</b> and <b><u>#</u></b> before an <b>id name</b></p>
+        <p class="paragraph">internal css improves reusability by using classname and id name but it increases the code length of html file which makes it complex to understand hence external css is preffered. Our file becomes bulky. understanding our code also becomes difficult.</p>
+        <p id="header"> PRIORITY : inline > internal > external</p>
+        <h1 id="header">external css</h1>
+        <p class="paragraph">you have to create changes on several files then you use external css.</p>
+        <p class="ordinary">for example if you add class=ordinary on htm1.l file and 2.html file and you manipulate an external css file having the class name ordinary then the changes would apply to both the html files</p>
+        <p class="hehe">for inline and internal you have to changes in all the files. you cannot manipulate in one file for the changes to appear in all the html files</p>
+        <p class="hehe">link tag is used to link the css file to html files</p>
+        <p class="hehe">some properties cant be applied on inline and internal css</p>
+
+
+
+    </section>
+    <nav>
+        <a href="2.html">go to mother</a>
+    </nav>
+    
+</body>
+</html>
